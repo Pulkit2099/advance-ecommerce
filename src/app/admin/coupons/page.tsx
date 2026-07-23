@@ -9,7 +9,8 @@ export default async function AdminCouponsPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">Coupons</h1>
-      <div className="border rounded-xl overflow-x-auto">
+      {/* Desktop table */}
+      <div className="border rounded-xl overflow-x-auto hidden md:block">
         <table className="w-full text-sm">
           <thead className="bg-muted/50">
             <tr>
@@ -38,6 +39,28 @@ export default async function AdminCouponsPage() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile cards */}
+      <div className="space-y-3 md:hidden">
+        {coupons.map((coupon) => (
+          <div key={coupon.id} className="border rounded-xl p-4 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-mono font-bold text-lg">{coupon.code}</span>
+              <span className={coupon.isActive ? "text-green-600 text-sm" : "text-muted-foreground text-sm"}>
+                {coupon.isActive ? "Active" : "Inactive"}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-1 text-sm">
+              <span className="text-muted-foreground">Discount:</span>
+              <span>{coupon.isPercent ? `${coupon.discount}%` : formatPrice(coupon.discount)}</span>
+              <span className="text-muted-foreground">Used:</span>
+              <span>{coupon.usedCount}{coupon.usageLimit ? ` / ${coupon.usageLimit}` : ""}</span>
+              <span className="text-muted-foreground">Expires:</span>
+              <span>{coupon.expiresAt ? new Date(coupon.expiresAt).toLocaleDateString() : "Never"}</span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -36,7 +36,7 @@ export function Newsletter() {
         <p className="text-muted-foreground mb-6 max-w-md mx-auto">
           Subscribe to our newsletter for exclusive deals and new arrivals.
         </p>
-        <form onSubmit={handleSubmit} className="flex max-w-md mx-auto gap-2">
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row max-w-md mx-auto gap-2">
           <Input
             type="email"
             placeholder="Enter your email"

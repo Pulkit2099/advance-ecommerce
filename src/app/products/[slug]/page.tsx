@@ -47,9 +47,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   if (!product || !product.isActive) notFound();
 
+  const productData = {
+    ...product,
+    variants: product.variants.map((v) => ({
+      ...v,
+      options: (() => { try { return JSON.parse(v.options); } catch { return null; } })(),
+    })),
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
-      <ProductDetails product={product as Parameters<typeof ProductDetails>[0]["product"]} />
+      <ProductDetails product={productData as Parameters<typeof ProductDetails>[0]["product"]} />
       <div className="mt-16">
         <ProductReviews productId={product.id} reviews={product.reviews} rating={product.rating} numReviews={product.numReviews} />
       </div>

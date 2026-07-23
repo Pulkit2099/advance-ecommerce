@@ -158,7 +158,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
           </Button>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 pt-4 border-t">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t">
           <div className="flex items-center gap-2 text-sm">
             <Truck className="h-5 w-5 text-muted-foreground" />
             <span>Free Shipping</span>

@@ -51,7 +51,8 @@ export function AdminProductsTable({ products: initialProducts }: { products: Pr
           <Link href="/admin/products/new"><Plus className="h-4 w-4 mr-2" /> Add Product</Link>
         </Button>
       </div>
-      <div className="border rounded-xl overflow-hidden">
+      {/* Desktop table */}
+      <div className="border rounded-xl overflow-x-auto hidden md:block">
         <table className="w-full text-sm">
           <thead className="bg-muted/50">
             <tr>
@@ -101,6 +102,48 @@ export function AdminProductsTable({ products: initialProducts }: { products: Pr
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile cards */}
+      <div className="space-y-3 md:hidden">
+        {filtered.map((product) => (
+          <div key={product.id} className="border rounded-xl p-4 space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="font-medium">{product.name}</p>
+                {product.brand && <p className="text-xs text-muted-foreground">{product.brand.name}</p>}
+              </div>
+              <div className="flex gap-1 shrink-0">
+                <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
+                  <Link href={`/admin/products/${product.id}/edit`}><Pencil className="h-4 w-4" /></Link>
+                </Button>
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDelete(product.id)}>
+                  <Trash2 className="h-4 w-4 text-destructive" />
+                </Button>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-1 text-sm">
+              <span className="text-muted-foreground">SKU:</span>
+              <span>{product.sku || "-"}</span>
+              <span className="text-muted-foreground">Category:</span>
+              <span>{product.category?.name || "-"}</span>
+              <span className="text-muted-foreground">Price:</span>
+              <span className="font-bold">{formatPrice(product.salePrice || product.price)}</span>
+              <span className="text-muted-foreground">Stock:</span>
+              <span>
+                <Badge variant={product.inventory && product.inventory.quantity < 10 ? "destructive" : "secondary"}>
+                  {product.inventory?.quantity ?? 0}
+                </Badge>
+              </span>
+              <span className="text-muted-foreground">Status:</span>
+              <span>
+                <Badge variant={product.isActive ? "success" : "secondary"}>
+                  {product.isActive ? "Active" : "Inactive"}
+                </Badge>
+              </span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

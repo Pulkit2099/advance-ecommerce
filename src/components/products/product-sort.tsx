@@ -28,7 +28,7 @@ export function ProductSort({ currentSort }: ProductSortProps) {
 
   return (
     <Select value={currentSort || "newest"} onValueChange={handleSort}>
-      <SelectTrigger className="w-[200px]">
+      <SelectTrigger className="w-full sm:w-[200px]">
         <SelectValue placeholder="Sort by" />
       </SelectTrigger>
       <SelectContent>
