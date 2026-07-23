@@ -32,3 +32,16 @@ next-env.d.ts
 
 # prisma
 prisma/migrations/
+prisma/dev.db
+dev.db
+
+# logs
+*.log
+
+# agent configs
+.agents/
+.claude/
+.windsurf/
+AGENTS.md
+CLAUDE.md
+skills-lock.json
