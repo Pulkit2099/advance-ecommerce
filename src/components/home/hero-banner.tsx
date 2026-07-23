@@ -29,7 +29,7 @@ export function HeroBanner() {
                 Shop Now <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" asChild className="border-white text-white hover:bg-white/10">
+            <Button size="lg" variant="outline" asChild className="border-white text-white bg-transparent hover:bg-white/10">
               <Link href="/products?category=new-arrivals">New Arrivals</Link>
             </Button>
           </div>
